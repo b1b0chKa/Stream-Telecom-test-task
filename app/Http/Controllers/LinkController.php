@@ -2,19 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreLinkRequest;
 use App\Models\Click;
 use App\Models\Link;
+use App\Services\ShortCodeService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class LinkController extends Controller
 {
-    public function store(Request $request)
+    public function store(StoreLinkRequest $request)
     {
-        $request->validate([
-            'url' => 'required|url',
-        ]);
-
         do {
             $code = Str::random(6);
         } while (Link::where('short_url', $code)->exists());
