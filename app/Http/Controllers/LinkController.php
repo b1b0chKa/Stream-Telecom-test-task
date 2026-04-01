@@ -32,7 +32,7 @@ class LinkController extends Controller
 
     public function redirect($code, Request $request)
     {
-        $link = Link::where('short_code', $code)->firstOrFail();
+        $link = Link::where('short_url', $code)->firstOrFail();
 
         Click::create([
             'link_id' => $link->id,

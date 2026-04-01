@@ -8,7 +8,7 @@ class Link extends Model
 {
     protected $fillable = [
         'original_url',
-        'short_code',
+        'short_url',
     ];
 
     public function clicks()
