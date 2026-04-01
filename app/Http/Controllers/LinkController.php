@@ -11,11 +11,9 @@ use Illuminate\Support\Str;
 
 class LinkController extends Controller
 {
-    public function store(StoreLinkRequest $request)
+    public function store(StoreLinkRequest $request, ShortCodeService $service)
     {
-        do {
-            $code = Str::random(6);
-        } while (Link::where('short_url', $code)->exists());
+        $code = $service->generate();
 
         $link = Link::create([
             'original_url' => $request->url,
